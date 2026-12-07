@@ -51,15 +51,15 @@ class CreateUserCommandTest extends SuluTestCase
     public function testCreateUser(): void
     {
         $this->createRole('test');
-        $this->createUser('sulu', 'test');
+        $this->createUser('test');
         $this->assertEquals('Created user "sulu" in role "test"' . \PHP_EOL, $this->tester->getDisplay());
     }
 
     public function testCreateUserAlreadyExists(): void
     {
         $this->createRole('test');
-        $this->createUser('sulu', 'test');
-        $this->createUser('sulu', 'test');
+        $this->createUser('test');
+        $this->createUser('test');
 
         $this->assertEquals('User "sulu" already exists', \trim($this->tester->getDisplay()));
     }
@@ -67,14 +67,14 @@ class CreateUserCommandTest extends SuluTestCase
     public function testCreateUserNonExistingRole(): void
     {
         $this->createRole('test');
-        $this->createUser('sulu', 'testfoobar');
+        $this->createUser('testfoobar');
         $this->assertEquals('Role "testfoobar" not found. The following roles are available: "test"' . \PHP_EOL, $this->tester->getDisplay());
     }
 
     public function testCreateUserNonExistingLocale(): void
     {
         $this->createRole('test');
-        $this->createUser('sulu', 'test', 'ax');
+        $this->createUser('test', 'ax');
         $this->assertStringContainsString('Given locale "ax" is invalid, must be one of "', $this->tester->getDisplay());
     }
 
@@ -82,7 +82,7 @@ class CreateUserCommandTest extends SuluTestCase
     {
         $this->expectExceptionMessage('The system currently has no roles. Use the "sulu:security:role:create" command to create roles.');
         $this->expectException(\RuntimeException::class);
-        $this->createUser('sulu', 'blah');
+        $this->createUser('blah');
     }
 
     private function createRole($roleName): void
@@ -99,7 +99,7 @@ class CreateUserCommandTest extends SuluTestCase
         $em->flush();
     }
 
-    private function createUser($username, $role, $locale = 'en'): void
+    private function createUser($role, $locale = 'en'): void
     {
         $this->tester->execute(
             [
