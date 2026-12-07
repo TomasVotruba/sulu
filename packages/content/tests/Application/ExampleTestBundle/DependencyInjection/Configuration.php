@@ -21,7 +21,7 @@ class Configuration implements ConfigurationInterface
     public function getConfigTreeBuilder(): TreeBuilder
     {
         $treeBuilder = new TreeBuilder('example_test');
-        $rootNode = $treeBuilder->getRootNode();
+        $treeBuilder->getRootNode();
 
         return $treeBuilder;
     }
